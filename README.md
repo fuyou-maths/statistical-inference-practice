@@ -4,7 +4,7 @@
 
 - [在线阅读](https://fuyou-maths.github.io/statistical-inference-practice/)
 - [浏览 A4 PDF](https://fuyou-maths.github.io/statistical-inference-practice/statistical-inference.pdf) · [仓库内下载](docs/statistical-inference.pdf)
-- 离线阅读：打开 [单文件网页](docs/index.html)，点 GitHub 文件页的 **Download raw file**。用浏览器打开下载的 HTML 即可，不需要联网或运行脚本。
+- **离线阅读** ：打开 [单文件网页](docs/index.html)，点 GitHub 文件页的 **Download raw file**。用浏览器打开下载的 HTML 即可，不需要联网或运行脚本。
 
 ## 建议从这三题看起
 
