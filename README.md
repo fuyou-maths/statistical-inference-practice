@@ -2,9 +2,9 @@
 
 配合 George Casella 与 Roger L. Berger 的 *Statistical Inference*（《统计推断》，原书第 2 版）使用。按原书题号整理了 **12 章、624 道习题的解题思路与逐问解析**，另有 70 条补充引理。请把教材放在手边：这里不收录完整题干，题设和原始数据请查原书。
 
-- **在线阅读**：从本仓库右侧 **About** 的网站链接进入。
-- **纸面阅读**：[浏览或下载 A4 PDF](docs/statistical-inference.pdf)。
-- **离线阅读**：打开 [单文件网页](docs/index.html)，点 GitHub 文件页的 **Download raw file**。用浏览器打开下载的 HTML 即可，不需要联网或运行脚本。
+- [在线阅读](https://fuyou-maths.github.io/statistical-inference-practice/)
+- [浏览 A4 PDF](https://fuyou-maths.github.io/statistical-inference-practice/statistical-inference.pdf) · [仓库内下载](docs/statistical-inference.pdf)
+- - **离线阅读**：打开 [单文件网页](docs/index.html)，点 GitHub 文件页的 **Download raw file**。用浏览器打开下载的 HTML 即可，不需要联网或运行脚本。
 
 ## 建议从这三题看起
 
