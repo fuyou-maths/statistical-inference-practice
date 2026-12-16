@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src /*SCRIPTS*/; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="配合 Casella 与 Berger《统计推断》原书第 2 版的中文习题解析。按题号查找思路、分步推导与相关引理，不收录教材题干。">
+<title>统计推断习题解析 · 第 2 版配套</title>
+<!-- KaTeX · MIT
+/*LICENSE*/
+--><!-- KaTeX fonts · SIL OFL 1.1
+/*FONTLICENSE*/
+-->
+<style>/*KATEXCSS*/</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg id="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg" style="position:absolute">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-record" viewBox="0 0 24 24"><path d="M6 3h13v18H6q-2 0-2-2V5q0-2 2-2Zm2 0v18M12 8h4m-4 4h3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 4H5v16h14v-7M10 11l8-8 3 3-8 8-4 1z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.2M12 12h.2M16 16h.2" stroke-width="3"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M12 11v6m-3-3 3 3 3-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<a class="skip" href="#reader">跳至解析</a>
+<header id="header">
+ <div class="head-inner">
+  <button id="drawer" aria-controls="side" aria-expanded="false" aria-label="打开题目目录与搜索" title="目录与搜索"><svg class="i"><use href="#i-menu"/></svg><span>目录</span></button>
+  <div class="mast"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M2 29C13 29 13 5 23 5s10 24 21 24" fill="none" stroke="#a3e9d5" stroke-width="2"/><path d="M2 29C13 29 13 5 23 5v24" fill="#a3e9d5" fill-opacity=".32"/><path d="M1 29.5h44M23 2v30" stroke="#a3e9d5" stroke-opacity=".65" stroke-width="1" stroke-dasharray="2 2"/><circle cx="23" cy="5" r="2.2" fill="#edc989"/></svg><span>统计推断</span></div>
+  <div class="mast-sub"><span>习题解析</span><small>12 章 · 624 题</small></div>
+  <div class="head-tools">
+    <a data-pdf hidden class="pdf-link" title="打开全书 A4 解析版（新窗口）" href="statistical-inference.pdf" target="_blank" rel="noopener noreferrer" aria-label="打开全书 A4 解析 PDF"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span>A4 PDF</span></a>
+    <button id="open-lemmas" title="查阅全部补充结论" aria-label="引理索引"><svg class="i"><use href="#i-layers"/></svg><span>引理索引</span></button>
+    <button id="open-record" title="进度、笔记备份与使用帮助" aria-label="学习记录与备份"><svg class="i"><use href="#i-record"/></svg><span>学习记录</span></button>
+    <div class="zoom-tools"><button id="minus" aria-label="减小字号">A−</button><button id="plus" aria-label="增大字号">A+</button></div>
+  </div>
+ </div>
+</header>
+<div id="layout">
+ <aside id="rail" aria-label="章节列表">
+  <div class="rail-head"><h2>全书目录</h2><span>12 章</span></div>
+  <nav id="chapters" aria-label="全书章节"></nav>
+  <div class="book-meter"><div class="between"><span>已掌握</span><span id="progress"></span></div><div class="meter"><div id="bar"></div></div><div class="between"><button id="book-review">待复习 <span id="review-count">0</span></button><button id="book-note">有笔记 <span id="note-count">0</span></button></div></div>
+ </aside>
+ <div class="mask" id="mask" hidden></div>
+ <aside id="side" aria-label="题目目录与搜索" tabindex="-1">
+  <div class="side-top">
+   <div class="between side-heading"><h2 id="side-title">本章习题</h2><span id="chapter-count"></span><button id="close" class="icon-btn" aria-label="关闭目录"><svg class="i"><use href="#i-x"/></svg></button></div>
+   <label class="chapter-picker"><span class="sr">跳转章节</span><select id="chapter" aria-label="跳转章节"></select></label>
+   <div class="search-field"><svg class="i"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="题号、关键词或笔记" aria-label="搜索题号、解析、引理或笔记"><kbd>/</kbd></div>
+   <div class="search-options">
+    <div class="scope" role="group" aria-label="查找范围"><button id="all" aria-pressed="true">全书</button><button id="local" aria-pressed="false">本章</button></div>
+    <label><span class="sr">筛选</span><select id="filter"><option value="">所有题目</option><option value="1">待复习</option><option value="2">已掌握</option><option value="0">未标记</option><option value="3">有笔记</option><option value="5">有引理</option></select></label>
+   </div>
+   <div id="topics"><select id="section" aria-label="按主题跳转"></select></div>
+   <div id="found" class="between" hidden><span id="result-count" role="status"></span><button id="clear">清空筛选</button></div>
+  </div>
+  <nav id="nav" aria-label="习题列表"></nav>
+  <div class="side-footer"><button id="locate"><svg class="i"><use href="#i-mark"/></svg>定位当前题</button><button id="random"><svg class="i"><use href="#i-dice"/></svg>随机一题</button></div>
+ </aside>
+ <main id="reader" tabindex="-1">
+  <div class="reading">
+   <div class="reading-top">
+    <div id="path"><button id="here" title="打开当前章节目录"></button><span class="sep">/</span><span id="topic"></span></div>
+    <div class="nav-arrows"><button id="prev" aria-label="上一题" title="上一题（←）"><svg class="i"><use href="#i-left"/></svg></button><span id="position" role="status"></span><button id="next" aria-label="下一题" title="下一题（→）"><svg class="i"><use href="#i-right"/></svg></button></div>
+   </div>
+   <div id="notice" role="status" hidden></div>
+   <article id="paper">
+    <div class="between meta">
+      <div><span id="number"></span><span id="count"></span></div>
+      <div class="marks"><button id="review" aria-pressed="false" title="标为待复习"><svg class="i"><use href="#i-mark"/></svg>待复习</button><button id="done" aria-pressed="false" title="标为已掌握"><svg class="i"><use href="#i-check"/></svg>已掌握</button></div>
+    </div>
+    <h1 id="title" tabindex="-1"></h1>
+    <p class="companion" id="question">配合《统计推断》原书第 2 版使用。请按题号查阅教材，本页不含原题。</p>
+    <div id="why" class="prose"></div>
+    <div class="actions">
+      <button id="help" aria-expanded="false" aria-controls="why"><svg class="i"><use href="#i-bulb"/></svg><span>解题思路</span></button>
+      <button id="show" class="primary" aria-expanded="false" aria-controls="answers"><svg class="i"><use href="#i-book"/></svg><span>展开解析</span></button>
+      <button id="see-lemmas" aria-expanded="false" aria-controls="related"><svg class="i"><use href="#i-layers"/></svg><span></span></button>
+    </div>
+    <div id="related" class="prose" hidden></div>
+    <section id="answers" aria-label="逐问解析"></section>
+    <div id="post" class="prose" hidden></div>
+    <div id="edit-notes" class="prose" hidden></div>
+    <div id="source"></div>
+   </article>
+   <details id="notes"><summary><svg class="i"><use href="#i-note"/></svg><span id="note-title">我的笔记</span><span id="status" role="status"></span><svg class="i chevron"><use href="#i-down"/></svg></summary><textarea id="note" rows="4" aria-label="本题笔记" placeholder="写下卡住的步骤、容易遗漏的条件，或自己的另一种做法。"></textarea></details>
+   <div class="bottom-nav"><button id="back" class="bottom-link"></button><button id="to-top" aria-label="回到题目开头" title="回到题目开头"><svg class="i"><use href="#i-top"/></svg></button><button id="forward" class="bottom-link"></button></div>
+   <footer>Casella &amp; Berger · 《统计推断》习题解析 <span>·</span> <button id="instructions">离线使用与备份</button></footer>
+  </div>
+ </main>
+</div>
+<dialog id="reference" aria-labelledby="reference-head">
+ <div class="dialog-head"><h2 id="reference-head">引理索引</h2><button class="icon-btn" data-close aria-label="关闭引理索引"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="reference-tools"><div class="search-field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lemma-search" placeholder="查找结论、条件或题号" aria-label="查找结论、条件或题号"></div><select id="category" aria-label="引理分类"></select></div>
+ <div id="lemma-list" class="dialog-body prose"></div>
+</dialog>
+<dialog id="records" aria-labelledby="records-head">
+ <div class="dialog-head"><h2 id="records-head">学习记录</h2><button class="icon-btn" data-close aria-label="关闭学习记录"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="dialog-body">
+  <div id="record-summary"></div>
+  <h3>进度和笔记备份</h3>
+  <p>记录保存在此浏览器，不会上传或自动同步。移动文件、换浏览器或清除网站数据前，请先导出 JSON。导出的学习记录含私人笔记，请勿公开提交。</p>
+  <div class="row"><button id="export" class="primary">导出记录</button><button id="import">导入记录</button></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div id="import-preview" hidden><p id="import-text"></p><div class="row"><button id="merge" class="primary">合并，保留已有笔记</button><button id="abort">取消</button></div></div>
+  <p id="transfer" role="status"></p>
+  <h3>阅读</h3><div class="row"><button id="smaller">减小字号</button><span id="font-size"></span><button id="bigger">增大字号</button></div>
+  <h3>使用提示</h3>
+  <dl><dt>查题</dt><dd>输入 <b>2.5</b> 精确定位，输入 <b>4.61(b)</b> 可直达该问。像 <b>6.31(b)②</b> 这样的子问也能直接查找。输入多个词时以空格分开。筛选期间，上下题在匹配结果中切换。</dd>
+   <dt>键盘</dt><dd><kbd>/</kbd> 搜索，<kbd>←</kbd> <kbd>→</kbd> 切题，空格展开或收起解析，<kbd>Esc</kbd> 关闭浮层。聚焦长公式时，左右键改为横向滚动。</dd>
+   <dt>题解</dt><dd>可单独查看某一问，也能一次展开整题。长公式可横向滚动。网页目录按主题分组，不代表原书小节编号。</dd>
+   <dt>版本</dt><dd>本学习稿配合 Casella &amp; Berger《统计推断》原书第 2 版使用，由 AI 辅助编写、复核，不是官方答案。题设、图表和数据请查教材。网页使用内嵌 KaTeX 0.16.22 排版，可单文件离线阅读。</dd></dl>
+ </div>
+</dialog>
+<noscript>请在启用 JavaScript 的现代浏览器中打开本页。</noscript>
+<script id="book-data" type="application/json">/*DATA*/</script>
+<script>/*KATEXJS*/</script>
+<script>/*CODEC*/</script>
+<script>/*APP*/</script>
+</body></html>

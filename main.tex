@@ -1,0 +1,11 @@
+% A4 edition. Generate the chapter files with: python3 scripts/build_pdf.py
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper,oneside]{article}
+\usepackage{style/print}
+\begin{document}
+\input{build/summary.tex}
+\input{tex/frontmatter/cover.tex}
+\clearpage
+\input{build/contents.tex}
+\input{build/book.tex}
+\end{document}
